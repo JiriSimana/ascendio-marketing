@@ -14,7 +14,7 @@
      zprávou na CONTACT_EMAIL.
      --------------------------------------------------------- */
   var FORM_ENDPOINT = "";
-  var CONTACT_EMAIL = "info@ascendio-marketing.com";
+  var CONTACT_EMAIL = "info@ascendio-advisory.com";
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var $  = function (s, c) { return (c || document).querySelector(s); };

@@ -75,8 +75,8 @@ Animace nikdy nerozhodují o tom, jestli je obsah vidět:
 ## Co je potřeba doplnit / potvrdit
 
 1. **Kontaktní údaje** — v `index.html` (sekce `#poptavka`, `#kontakt`, patička)
-   a v `script.js` (`CONTACT_EMAIL`) je zatím `info@ascendio-marketing.com`
-   a `+420 606 080 861` (telefon převzatý z Ascendio Advisory). **Ověřte.**
+   a v `script.js` (`CONTACT_EMAIL`) je `info@ascendio-advisory.com`
+   a `+420 606 080 861` — obojí sdílené s Ascendio Advisory.
 2. **Odesílání formuláře** — viz níže.
 3. **Fotografie do hero sekce** — viz níže.
 4. **Právní stránky** — odkazy „Ochrana osobních údajů" a „Cookies" v patičce
