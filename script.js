@@ -24,40 +24,22 @@
   var yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-  /* ================= kinetický nadpis =================
-     Rozseká nadpis na slova a každé dostane vlastní zpoždění. */
-  (function splitWords() {
-    var title = $(".hero-title");
-    var lines = $$('[data-anim="words"]');
-    if (!title || !lines.length) return;
-
-    // Nejdřív „natáhneme" skrytý stav, teprve pak rozsekáme text na slova.
-    // Viditelnost je v CSS výchozí — .is-armed ji jen dočasně vypne.
-    title.classList.add("is-armed");
-
-    var idx = 0;
-    lines.forEach(function (line) {
-      var words = line.textContent.trim().split(/\s+/);
-      line.textContent = "";
-      words.forEach(function (word, i) {
-        var outer = document.createElement("span");
-        outer.className = "w";
-        var inner = document.createElement("i");
-        inner.textContent = word;
-        // zpoždění inline: nezávisíme na calc() s custom property
-        inner.style.transitionDelay = (idx++ * 70) + "ms";
-        outer.appendChild(inner);
-        line.appendChild(outer);
-        if (i < words.length - 1) line.appendChild(document.createTextNode(" "));
-      });
+  /* ================= pojistka pro hero =================
+     Hero je nad zlomem a nesmí nikdy zůstat prázdné. Po 1,2 s (nájezd
+     trvá 0,9 s) zkontrolujeme, jestli je obsah opravdu vidět. Pokud ne —
+     ať už neproběhl IntersectionObserver, nebo se zasekl přechod —
+     dorovnáme koncový stav napevno. V pořádku fungujícím prohlížeči
+     tahle větev nikdy nic neudělá. */
+  setTimeout(function () {
+    $$(".hero [data-anim]").forEach(function (el) {
+      el.classList.add("is-in");
+      if (parseFloat(getComputedStyle(el).opacity) < 0.99) {
+        el.style.transition = "none";
+        el.style.opacity = "1";
+        el.style.transform = "none";
+      }
     });
-
-    // Odjištění dvěma cestami: rAF pro plynulý start, časovač jako pojistka
-    // (rAF neběží v záložce na pozadí). Nadpis se tak zobrazí vždy.
-    var release = function () { title.classList.remove("is-armed"); };
-    requestAnimationFrame(function () { requestAnimationFrame(release); });
-    setTimeout(release, 150);
-  })();
+  }, 1200);
 
   /* ================= rotující slovo ================= */
   (function rotator() {
@@ -155,9 +137,7 @@
 
   /* ================= odhalování při scrollu ================= */
   (function reveal() {
-    var els = $$("[data-anim]").filter(function (el) {
-      return el.getAttribute("data-anim") !== "words";
-    });
+    var els = $$("[data-anim]");
     if (!els.length) return;
 
     els.forEach(function (el) {

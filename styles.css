@@ -470,34 +470,19 @@ h1, h2, h3, h4 {
 }
 .hero-title .line { display: block; }
 
-/* Kinetická typografie — slova vylétnou zdola s rozostřením.
-   `overflow: hidden` na .w tvoří masku; padding se záporným marginem ji
-   zvětší, aby neořezávala dotažnice (g, j, y) ani diakritiku.
+/* Nájezd řádků nadpisu.
 
-   POZOR na směr logiky: viditelný stav je VÝCHOZÍ. Skrytý stav platí jen
-   po dobu, kdy má nadpis třídu .is-armed, kterou JS hned zase sundá.
-   Kdyby se animace z jakéhokoli důvodu nespustila, text je vidět —
-   dřívější varianta stavěla viditelnost na doběhnutí animace a nadpis
-   pak v některých prohlížečích zůstal trvale neviditelný. */
-.hero-title .w {
-  display: inline-block;
-  overflow: hidden;
-  vertical-align: bottom;
-  padding: .16em .04em .2em;
-  margin: -.16em -.04em -.2em;
-}
-.hero-title .w > i {
-  display: inline-block;
-  font-style: normal;
-  transition: transform .9s var(--ease), filter .9s var(--ease), opacity .9s var(--ease);
-  /* transition-delay nastavuje JS inline, ať nezávisíme na calc() s var() */
-}
-.js .hero-title.is-armed .w > i {
-  transform: translateY(115%);
-  filter: blur(8px);
-  opacity: 0;
-  transition: none;
-}
+   Dřív se nadpis sekal na jednotlivá slova, každé dostalo masku
+   `overflow: hidden` a vyjíždělo zdola z `translateY(115%)` s rozostřením.
+   Mělo to dvě zabijácké vlastnosti:
+     1) maska + posun = když se přechod nespustí, slovo zůstane odsunuté
+        pod maskou a je NEVIDITELNÉ, i když má plnou barvu i krytí;
+     2) `filter: blur(8px)` -> `none` WebKit spolehlivě neinterpoluje,
+        takže se přechod mohl zaseknout hned na startu.
+   Nadpis proto v Safari mizel. Teď najíždí celý řádek jako blok stejným
+   mechanismem jako zbytek stránky — žádná maska, žádný blur, a tedy
+   žádný stav, ve kterém by text zmizel. */
+.js [data-anim="line"] { transform: translateY(20px); }
 
 /* rotující slovo */
 .rotator {
@@ -1308,7 +1293,6 @@ h1, h2, h3, h4 {
     transition-duration: .001ms !important;
   }
   .js [data-anim] { opacity: 1 !important; transform: none !important; }
-  .js .hero-title .w > i { transform: none !important; filter: none !important; opacity: 1 !important; }
   .js .viz-bars span { transform: none !important; }
   .marquee-track { animation: none; }
   .rotator b { transition: none; }
@@ -1318,6 +1302,5 @@ h1, h2, h3, h4 {
 @media print {
   .nav-shell, .scroll-progress, .scroll-cue, .aurora, .grain, .clients-strip { display: none !important; }
   .js [data-anim] { opacity: 1 !important; transform: none !important; }
-  .js .hero-title .w > i { transform: none !important; filter: none !important; opacity: 1 !important; }
   .hero, .section-dark, .site-footer { background: #fff !important; color: #000 !important; }
 }
