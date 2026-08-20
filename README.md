@@ -18,7 +18,7 @@ assets/icon.svg       # favicon
 _predchozi-design/    # záloha první verze webu — můžete smazat
 ```
 
-Kotvy: `#sluzby`, `#cisla`, `#proces`, `#reference`, `#poptavka`, `#kontakt`.
+Kotvy: `#sluzby`, `#cisla`, `#proces`, `#poptavka`, `#kontakt`.
 
 ## Design
 
@@ -81,8 +81,9 @@ Animace nikdy nerozhodují o tom, jestli je obsah vidět:
 3. **Fotografie do hero sekce** — viz níže.
 4. **Právní stránky** — odkazy „Ochrana osobních údajů" a „Cookies" v patičce
    vedou zatím na `#`.
-5. **Reference** — jména u recenzí pocházejí z veřejných Google recenzí
-   Smartcase; pod hlavičkou Ascendio Marketing si ověřte souhlas autorů.
+5. **Jména klientů v pásu pod hero** (ORT, Invbuild, Strkan, Mavi Monolity,
+   North Edge) — sekce s referencemi a recenzemi byla odstraněna, tenhle pás
+   ale jména klientů stále uvádí. Zvažte, jestli tam mají zůstat.
 
 ## Odesílání poptávky
 
@@ -118,9 +119,9 @@ z nich stránka nepřetéká do stran.
 | Breakpoint | Co se mění |
 |---|---|
 | 520 px | e-mail a telefon ve formuláři vedle sebe |
-| 640 px | čísla a reference do 2 sloupců, patička do 2 sloupců; mizí indikátor scrollu |
+| 640 px | čísla do 2 sloupců, patička do 2 sloupců; mizí indikátor scrollu |
 | 760 px | bento do 2 sloupců |
-| 900 px | proces do 4 sloupců s vodorovnou linkou, recenze a kontakty do 3 sloupců |
+| 900 px | proces do 4 sloupců s vodorovnou linkou, kontakty do 3 sloupců |
 | 950 px | plná navigace místo hamburgeru |
 | 1080 px | bento do 3 sloupců s velkou dlaždicí přes 2×2, graf v dlaždici, dělení dlaždice Vývoj software |
 
